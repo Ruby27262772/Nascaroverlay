@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Panel</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    input, button { margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Flag Control</h1>
+  <select id="flagSelect">
+    <option value="GREEN">Green</option>
+    <option value="YELLOW">Yellow</option>
+    <option value="RED">Red</option>
+    <option value="WHITE">White</option>
+    <option value="CHECKERED">Checkered</option>
+  </select>
+  <button onclick="saveFlag()">Set Flag</button>
+
+  <h2>Leaderboard</h2>
+  <div id="drivers">
+    <input placeholder="Driver 1" id="d1">
+    <input placeholder="Driver 2" id="d2">
+    <input placeholder="Driver 3" id="d3">
+    <input placeholder="Driver 4" id="d4">
+  </div>
+  <button onclick="saveDrivers()">Save Leaderboard</button>
+
+  <script>
+    function saveFlag() {
+      localStorage.setItem("flag", document.getElementById("flagSelect").value);
+    }
+    function saveDrivers() {
+      const drivers = [];
+      for (let i = 1; i <= 4; i++) {
+        drivers.push(document.getElementById("d" + i).value);
+      }
+      localStorage.setItem("drivers", JSON.stringify(drivers));
+    }
+  </script>
+</body>
+</html>
